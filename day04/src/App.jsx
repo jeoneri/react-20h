@@ -1,9 +1,6 @@
 import { useState } from "react";
-
-const fruits = [
-  { id: 1, name: "사과" },
-  { id: 2, name: "바나나" },
-];
+import ProductCard from "./ProductCard";
+import TodoFilter from "./TodoFilter";
 
 const products = [
   { id: 1, name: "틴트", price: 12000, soldOut: true },
@@ -14,30 +11,28 @@ const products = [
 ];
 
 const App = () => {
-  const [count, setCount] = useState(0);
   const [filter, setFilter] = useState("전체");
+
+  const visibleProducts = products.filter((product) => {
+    if (filter === "구매 가능") return !product.soldOut;
+    if (filter === "품절") return product.soldOut;
+    return true;
+  });
 
   return (
     <>
-      <p>{count}번 눌렀어요</p>
-      <button onClick={() => setCount(count + 1)}>누르기</button>
-      {count >= 5 && <p>만이 누르셨네요!</p>}
-
+      <p>{visibleProducts.length}개 상품</p>
+      <div>
+        <button onClick={() => setFilter("전체")}>전체</button>
+        <button onClick={() => setFilter("구매 가능")}>구매 가능</button>
+        <button onClick={() => setFilter("품절")}>품절</button>
+      </div>
       <ul>
-        {fruits.map((fruit) => (
-          <li key={fruit.id}>{fruit.name}</li>
+        {visibleProducts.map((product) => (
+          <ProductCard key={product.id} name={product.name} price={product.price} soldOut={product.soldOut}/>
         ))}
       </ul>
-
-      <p>{products.length}개 상품</p>
-      <button onClick={() => setFilter("전체")}>전체</button>
-      <button onClick={() => setFilter("구매 가능")}>구매 가능</button>
-      <button onClick={() => setFilter("품절")}>품절</button>
-      <ul>
-        {products.filter((product) => (filter === "구매 가능" ? !product.soldOut : product.soldOut)).map((product) => (
-          <li key={product.id}>{product.name}</li>
-        ))}
-      </ul>
+      <TodoFilter/>
     </>
   );
 };

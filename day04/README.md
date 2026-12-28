@@ -1,16 +1,37 @@
-# React + Vite
+# Day 04: 목록, 이벤트, useState
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+버튼을 누르면 목록이 걸러지는 화면을 만든다.
 
-Currently, two official plugins are available:
+## 실행 방법
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## 만든 것
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 상품 목록: 전체 / 구매 가능 / 품절 필터, 상품 개수 표시
+- `TodoFilter`: 전체 / 완료 / 미완료 필터, 할 일 개수 표시
 
-## Expanding the ESLint configuration
+## Q1. state와 일반 변수의 차이는?
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- state는 `set` 함수로 바꾸고, 바뀌면 컴포넌트가 리렌더링된다. 리렌더링되어도 값이 유지된다.
+- 일반 변수는 바꿔도 리렌더링되지 않고, 리렌더링되면 처음 값으로 초기화된다.
+
+## Q2. 목록에 `key`는 왜 필요한가?
+
+- 리액트가 각 항목을 구분하는 값이다. 항목이 추가·삭제되거나 순서가 바뀌어도 올바른 항목을 갱신하게 해 준다.
+- 인덱스를 쓰면 삭제나 순서 변경 때 `key`가 다른 항목으로 옮겨 가서, 입력값이나 state가 엉뚱한 항목에 남을 수 있다.
+- 그래서 고유하고 변하지 않는 `id`를 쓴다.
+
+## Q3. 두 컴포넌트의 필터가 서로 영향을 주지 않는 이유는?
+
+컴포넌트마다 독립된 state를 가지기 때문이다.
+
+## 헷갈렸던 점
+
+- `map`에서 `{ }`를 쓰면 `return`이 필요하다. 없으면 에러 없이 화면이 빈다.
+- `key`는 컴포넌트 안이 아니라 `map`이 바로 돌려주는 요소에 붙인다.
+- `return`하는 요소는 하나로 감싸야 한다.
+- 다른 프로젝트의 파일은 직접 불러오지 말고 복사해서 쓴다.
