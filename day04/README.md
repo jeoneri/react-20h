@@ -14,6 +14,53 @@ npm run dev
 - 상품 목록: 전체 / 구매 가능 / 품절 필터, 상품 개수 표시
 - `TodoFilter`: 전체 / 완료 / 미완료 필터, 할 일 개수 표시
 
+## 자료
+
+- [리스트 렌더링](https://ko.react.dev/learn/rendering-lists)
+- [state: 컴포넌트의 기억 저장소](https://ko.react.dev/learn/state-a-components-memory)
+
+## 이론
+
+### useState와 리렌더링
+
+```jsx
+const [count, setCount] = useState(0); // 현재 값, 바꾸는 함수, 초기값
+```
+
+- `set` 함수를 호출하면 state가 넘긴 값으로 바뀌고 컴포넌트가 리렌더링된다.
+- 리렌더링은 컴포넌트 함수를 다시 실행해 바뀐 부분만 화면에 반영하는 것이다. 새로고침과 달리 state가 유지된다.
+
+### 이벤트
+
+```jsx
+<button onClick={() => setCount(count + 1)}>누르기</button>
+```
+
+- `onClick`에는 클릭할 때 실행할 함수를 넘긴다.
+
+### 목록과 조건부 렌더링
+
+```jsx
+{visibleProducts.map((product) => (
+  <ProductCard key={product.id} name={product.name} />
+))}
+{count >= 5 && <p>많이 누르셨네요!</p>}
+```
+
+- `조건 && 화면`은 조건이 참일 때만 보여 준다.
+
+### state에는 최소한만 저장하기
+
+- 걸러진 목록이 아니라 고른 필터 이름만 state에 둔다. 목록은 렌더링할 때 계산한다.
+- state는 그 값을 쓰는 컴포넌트에 둔다.
+
+### props와 state
+
+| | props | state |
+|---|---|---|
+| 누가 주나? | 부모가 전달 | 컴포넌트가 직접 가짐 |
+| 바꿀 수 있나? | 받은 쪽에서는 못 바꿈 | `set` 함수로 바꿈 |
+
 ## Q1. state와 일반 변수의 차이는?
 
 - state는 `set` 함수로 바꾸고, 바뀌면 컴포넌트가 리렌더링된다. 리렌더링되어도 값이 유지된다.
