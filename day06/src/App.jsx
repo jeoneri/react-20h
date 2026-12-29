@@ -1,17 +1,19 @@
 import { useState } from "react";
-import Practice from "./Practice";
+import TodoForm from "./TodoForm";
+import TodoItem from "./TodoItem";
+import SearchBar from "./SearchBar";
+import Volume from "./Volume";
 
 const App = () => {
-  const [text, setText] = useState("");
   const [todos, setTodos] = useState([{ id: 1, title: "밥먹기", done: false }]);
-  const [editingId, setEditingId] = useState(null); // 수정 중인 할 일의 id (없으면 null)
-  const [editText, setEditText] = useState("");     // 수정 중인 글자
-  
-  const handleSubmit = (e) => {
-    e.preventDefault(); // 페이지 새로고침 막기
-    if (text.trim() === "") return;
-    setTodos([ ...todos, { id: Date.now(), title: text, done: false }]);
-    setText("");
+  const [keyword, setKeyword] = useState("");
+
+  const handleAdd = (text) => {
+    setTodos(
+      [ ...todos, 
+        { id: Date.now(), title: text, done: false }
+      ]
+    );
   };
 
   const handleDelete = (id) => {
@@ -29,48 +31,32 @@ const App = () => {
     );
   };
 
-  const handleEditStart = (todo) => {
-    setEditingId(todo.id);
-    setEditText(todo.title)
-  };
-
-  const handleEditSave = () => {
-    if(editText.trim() === "") return;
+  const handleEdit = (id, title) => {
     setTodos(
       todos.map((todo) => 
-        todo.id === editingId ? { ...todo, title: editText } : todo
+        todo.id === id ? { ...todo, title } : todo
       )
     );
-    setEditingId(null);
   };
 
-  // 제어 컴포넌트: 입력창의 값을 state와 연결하는 방식
+  const visibleTodos = todos.filter((todo) => todo.title.includes(keyword));
+
   return (
     <>
-      <form onSubmit={handleSubmit}>
-        <input value={text} onChange={(e) => setText(e.target.value)} /> 
-        <button type="submit">추가</button>
-      </form>
+      <TodoForm onAdd={handleAdd} />
+      <SearchBar keyword={keyword} onKeywordChange={setKeyword}/>
       <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>
-            <input type="checkbox" checked={todo.done} onChange={() => handleToggle(todo.id)} />
-            {editingId === todo.id ? (
-              <>
-                <input value={editText} onChange={(e) => setEditText(e.target.value)} />
-                <button onClick={handleEditSave}>저장</button>
-              </>
-            ) : (
-              <>
-                {todo.title}
-                <button onClick={() => handleDelete(todo.id)}>삭제</button>
-                <button onClick={() => handleEditStart(todo)}>수정</button>
-              </>
-            )}
-          </li>
+        {visibleTodos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            todo={todo}
+            onToggle={handleToggle}
+            onDelete={handleDelete}
+            onEdit={handleEdit}
+          />
         ))}
       </ul>
-      <Practice />
+      <Volume />
     </>
   );
 };
